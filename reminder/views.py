@@ -1,7 +1,7 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.views.decorators.http import require_POST
 from django.http import JsonResponse
-from .models import EmailOTP,Task
+from .models import EmailOTP,Task,PushSubscription
 from secrets import randbelow
 from django.utils import timezone
 from datetime import timedelta
@@ -12,6 +12,8 @@ from django.contrib.auth import get_user_model, login as auth_login,logout
 from django.utils.text import slugify
 from django.utils.crypto import get_random_string
 from django.contrib.auth.decorators import login_required
+import json
+from django.conf import settings
 
 @login_required(login_url='/')
 def home(request):
@@ -22,7 +24,7 @@ def home(request):
 
     tasks = Task.objects.filter(user=request.user).order_by('date', 'time')
 
-    return render(request, 'index.html', {'name': name, 'tasks' : tasks })
+    return render(request, 'index.html', {'name': name, 'tasks' : tasks, 'VAPID_PUBLIC_KEY': settings.VAPID_PUBLIC_KEY })
 
 
 def login(request):
@@ -176,3 +178,28 @@ def delete_task(request, task_id):
     task = get_object_or_404(Task, id=task_id, user=request.user)
     task.delete()
     return redirect('/home')
+
+@login_required
+@require_POST
+def save_subscription(request):
+
+    try:
+        data = json.loads(request.body)
+        endpoint = data.get("endpoint")
+
+        if not endpoint or not data.get("keys"):
+            return JsonResponse(
+                {"error": "Invalid subscription"},
+                status=400
+            )
+
+        PushSubscription.objects.update_or_create(
+        user=request.user,
+        defaults={
+            "subscription": data
+        }
+    )
+        return JsonResponse({"message": "Subscription saved"})
+
+    except (json.JSONDecodeError, TypeError):
+            return JsonResponse({"error": "Invalid JSON"}, status=400)

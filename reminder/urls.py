@@ -9,4 +9,6 @@ urlpatterns = [
     path('logout/', views.user_logout, name='logout'),
     path('reminder/', views.reminder, name='reminder'),
     path('delete-task/<int:task_id>/', views.delete_task, name='delete_task'),
+    path('save-subscription/',views.save_subscription,name='save_subscription'
+),
 ]

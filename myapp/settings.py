@@ -9,7 +9,7 @@ load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.getenv("SECRET_KEY")
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = []
 
@@ -99,10 +99,9 @@ LOGOUT_REDIRECT_URL = '/'
 WSGI_APPLICATION = 'myapp.wsgi.application'
 
 
-VAPID_PUBLIC_KEY = os.environ.get('VAPID_PUBLIC_KEY_PATH')
-VAPID_PRIVATE_KEY = os.environ.get('VAPID_PRIVATE_KEY_PATH')
+VAPID_PUBLIC_KEY = os.environ.get('VAPID_PUBLIC_KEY')
+VAPID_PRIVATE_KEY = os.environ.get('VAPID_PRIVATE_KEY')
 VAPID_SUBJECT = os.environ.get('VAPID_SUBJECT')
-
 
 
 # Database
