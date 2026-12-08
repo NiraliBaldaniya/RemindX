@@ -1,5 +1,8 @@
-Django==5.2.19
-mysqlclient
-pywebpush
-django-allauth[socialaccount]
-PyMySQL
+﻿Django==5.2.19
+mysqlclient==2.3.2
+pywebpush==2.5.0
+django-allauth[socialaccount]==65.23.0
+PyMySQL==1.2.4
+python-dotenv==1.2.4
+py-vapid==1.9.6
+celery==5.7.0 (collider)
