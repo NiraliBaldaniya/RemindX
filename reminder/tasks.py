@@ -9,13 +9,6 @@ import json
 from .models import Task, PushSubscription
 from zoneinfo import ZoneInfo
 
-
-@shared_task
-def test_task():
-    return "celery is working!"
-
-
-
 @shared_task
 def check_due_reminders():
 

@@ -192,6 +192,25 @@ header {
     color: #d1b567;
 }
 
+.date-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-container input {
+    flex: 1;
+}
+
+.date-container button {
+    padding: 10px 16px;
+    background: #fcfcfb;
+    color: rgb(27, 27, 27);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
 .close {
     border: none;
     background: none;
