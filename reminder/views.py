@@ -14,6 +14,9 @@ from django.utils.crypto import get_random_string
 from django.contrib.auth.decorators import login_required
 import json
 from django.conf import settings
+from django.middleware.csrf import get_token
+from django.views.decorators.csrf import ensure_csrf_cookie
+
 
 @login_required(login_url='/')
 def home(request):
@@ -203,3 +206,30 @@ def save_subscription(request):
 
     except (json.JSONDecodeError, TypeError):
             return JsonResponse({"error": "Invalid JSON"}, status=400)
+
+
+@ensure_csrf_cookie
+def get_csrf_token(request):
+    return JsonResponse({
+        "csrfToken": get_token(request)
+    })
+
+
+@login_required(login_url='/')
+@require_POST
+def task_action(request, task_id):
+    action = request.POST.get("action")
+
+    if action not in ["done", "close"]:
+        return JsonResponse({"error": "Invalid action"}, status=400)
+
+    task = get_object_or_404(
+        Task,
+        id=task_id,
+        user=request.user
+    )
+
+    task.is_completed = True
+    task.save(update_fields=["is_completed"])
+
+    return JsonResponse({"status": "success"})

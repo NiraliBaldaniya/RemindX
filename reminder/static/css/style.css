@@ -48,7 +48,7 @@ header {
     align-items: center;
     justify-content: space-between;
     padding: 18px;
-    background:#fafaf8;
+    background: #fafaf8;
     border: 1px solid #F0E5C6;
     border-radius: 14px;
     font-size: 17px;
@@ -266,28 +266,34 @@ header {
 }
 
 .profile-icon {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    border: none;
+    border: 2px solid #bea13e;
     background: #C69A19;
-    color: black;
+    color: white;
     font-size: 20px;
     font-weight: bold;
     cursor: pointer;
 }
 
+.profile-icon:hover {
+    background: #AD8512;
+}
+
 .profile-dropdown {
     display: none;
     position: absolute;
-    right: 10px;
-    top: 45px;
-    width: 320px;
-    padding: 18px;
-    background: white;
+    right: 0;
+    top: 55px;
+    width: 250px;
+    max-width: calc(100vw - 30px);
+    padding: 22px;
+    background: #fff;
     color: #333;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    border: 1px solid #eee;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
     z-index: 100;
 }
 
@@ -295,17 +301,62 @@ header {
     display: block;
 }
 
+.profile-dropdown h3 {
+    font-size: 21px;
+    margin: 0 0 7px;
+    color: #333;
+}
+
 .profile-dropdown p {
-    font-size: 17px;
-    color: gray;
+    font-size: 14px;
+    color: #777;
+    margin: 0 0 16px;
     overflow-wrap: anywhere;
 }
 
-.profile-dropdown form span{
-    cursor: pointer;
-    display: inline-block;
-    margin-top: 7px;
+.profile-dropdown hr {
+    border: none;
+    border-top: 1px solid #646363;
+    margin: 15px 0;
 }
+
+.profile-dropdown #enablenotifications {
+    width: 100%;
+    background: #f3f3f2;
+    color: rgb(20, 20, 20);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.profile-dropdown #boxline hr {
+    border: none;
+    border-top: 1px solid #646363;
+    margin: 15px 0;
+}
+
+
+.profile-dropdown form button {
+    width: 100%;
+    padding: 0;
+    background: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.profile-dropdown form button a {
+    display: block;
+    color: rgb(20, 20, 20);
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 
 @media(max-width: 600px) {
     .main {

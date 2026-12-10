@@ -24,9 +24,11 @@
                 <p>{{ request.user.email }}</p>
                 <hr>
 
+                <button id="enablenotifications">Enable Notification</button>
+                <hr id="boxline">
                 <form method="post">
                     {% csrf_token %}
-                    <span><a href="{% url 'logout' %}">Log Out</a></span>
+                    <button><a href="{% url 'logout' %}">Log Out</a></button>
                 </form>
 
             </div>
@@ -46,9 +48,6 @@
 
         <section class="task-section">
             <h2>My Tasks</h2>
-            <button id="enablenotifications">
-                Enable Notifications
-            </button>
 
             <div id="taskList">
                 {% for task in tasks %}
@@ -250,11 +249,11 @@
 
             const padding = "=".repeat((4 - base64String.length % 4) % 4);
             const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
-            const rawData = window.atob(base64);
-            const outputArray = new Uint8Array(rawData.length);
+            const rawData = window.atob(base64); //decode string into a binary string
+            const outputArray = new Uint8Array(rawData.length); //create a byte array
 
             for (let i = 0; i < rawData.length; ++i) {
-                outputArray[i] = rawData.charCodeAt(i);
+                outputArray[i] = rawData.charCodeAt(i); //convert each character into its byte value
             }
             return outputArray;
         }

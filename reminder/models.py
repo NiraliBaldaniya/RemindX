@@ -10,6 +10,7 @@ class Task(models.Model):
     is_completed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User,on_delete=models.CASCADE,related_name='tasks',null=True,blank=True)
+    notification_sent = models.BooleanField(default=False)
 
 
 class EmailOTP(models.Model):
