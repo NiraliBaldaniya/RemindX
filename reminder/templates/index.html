@@ -102,7 +102,10 @@
 
                 <div class="form-group">
                     <label>Date</label>
-                    <input type="date" name="date" id="date" required>
+                    <div class="date-container">
+                        <input type="date" name="date" id="date" required>
+                        <button type="button" onclick="setToday()">Today</button>
+                    </div>
                 </div>
 
                 <div class="form-group">
@@ -198,6 +201,15 @@
             }
         });
 
+        function setToday() {
+            const today = new Date();
+            const date = today.getFullYear() + "-" +
+                String(today.getMonth() + 1).padStart(2, "0") + "-" +
+                String(today.getDate()).padStart(2, "0");
+
+            document.getElementById("date").value = date;
+        }
+
         const enableButton = document.getElementById("enablenotifications");
 
         enableButton.addEventListener("click", async function () {
@@ -260,4 +272,5 @@
 
     </script>
 </body>
+
 </html>
