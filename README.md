@@ -1,5 +1,4 @@
 ## **RemindX – Your tasks, always on time!**
-
 This website designed for people who want to stay organized and never miss their important tasks.MySQL is used as the database to store application data, Redis and Celery are used for background task scheduling and execution.The Django Admin Panel allows administrators to manage users, email OTPs, reminders, and other application data.
 ---
 
@@ -54,6 +53,7 @@ git clone <https://github.com/NiraliBaldaniya/RemindX>
 cd RemindX
 python -m venv venv
 ```
+<br>
 
 ### 2. Activate Virtual Environment
 
@@ -68,6 +68,7 @@ venv\Scripts\activate
 ```bash
 source venv/bin/activate
 ```
+<br>
 
 ### 3. Install Dependencies
 
@@ -75,16 +76,21 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+<br>
+
 ### 4. Configure Environment Variables
 
 Create a `.env` file in the project root and configure your database, email, and VAPID credentials.
 
+<br>
 
 ### 5. Apply Migrations
 
 ```bash
 python manage.py migrate
 ```
+<br>
+
 
 ### 6. Run Django Server and Start Celery Worker and Celery Beat
 
