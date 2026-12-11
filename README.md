@@ -3,7 +3,6 @@
 This website designed for people who want to stay organized and never miss their important tasks.MySQL is used as the database to store application data, Redis and Celery are used for background task scheduling and execution.
 
 The Django Admin Panel allows administrators to manage users, email OTPs, reminders, and other application data.
-
 ---
 
 ## Tech Stack
@@ -29,7 +28,6 @@ The Django Admin Panel allows administrators to manage users, email OTPs, remind
 
 ## Web Push Notification Flow
 ![Web Push Notification Flow](reminder/static/images/notification-flow.png)
-
 
 
 ### Features

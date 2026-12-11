@@ -6,3 +6,5 @@ PyMySQL==1.2.4
 python-dotenv==1.2.4
 py-vapid==1.9.6
 celery==5.7.0 (collider)
+redis
+django-celery-beat
