@@ -3,6 +3,7 @@
 This website designed for people who want to stay organized and never miss their important tasks.MySQL is used as the database to store application data, Redis and Celery are used for background task scheduling and execution.
 
 The Django Admin Panel allows administrators to manage users, email OTPs, reminders, and other application data.
+
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
   <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white">
