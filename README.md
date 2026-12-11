@@ -1,5 +1,18 @@
-## **RemindX – Your tasks, always on time!**
-This website designed for people who want to stay organized and never miss their important tasks.MySQL is used as the database to store application data, Redis and Celery are used for background task scheduling and execution.The Django Admin Panel allows administrators to manage users, email OTPs, reminders, and other application data.
+<h2 align="center">📜RemindX – Your tasks, always on time!</h2>
+
+This website designed for people who want to stay organized and never miss their important tasks.MySQL is used as the database to store application data, Redis and Celery are used for background task scheduling and execution.
+
+The Django Admin Panel allows administrators to manage users, email OTPs, reminders, and other application data.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white">
+    <img src="https://img.shields.io/badge/Authentication-OAuth-blue?style=for-the-badge">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white">
+  <img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white">
+  <img src="https://img.shields.io/badge/Background_Tasks-Celery-green?style=for-the-badge">
+    <img src="https://img.shields.io/badge/License-MIT-lightgrey?style=for-the-badge">
+</p>
+
 ---
 
 ## Tech Stack
@@ -44,7 +57,7 @@ This website designed for people who want to stay organized and never miss their
 
 ---
 
-##  Installation & Setup
+## 📂 Installation & Setup
 
 ### 1. Clone the Repository and Create Virtual Environment
 
@@ -102,7 +115,7 @@ celery -A myapp beat -l info --scheduler django_celery_beat.schedulers:DatabaseS
 <br>
 
 
-> **Note :** Make sure Chrome notifications are enabled in your operating system settings and browser settings to receive reminder notifications.
+> 📝 **Note :** Make sure Chrome notifications are enabled in your operating system settings and browser settings to receive reminder notifications.
 
 ---
 
@@ -117,4 +130,8 @@ celery -A myapp beat -l info --scheduler django_celery_beat.schedulers:DatabaseS
 ##  Author
 
 **Nirali Baldaniya**
+
+<br>
+
+>Stay Connected!💻
 
