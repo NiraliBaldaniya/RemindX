@@ -110,7 +110,11 @@ python manage.py migrate
 
 ```bash
 python manage.py runserver
+```
+```bash
 celery -A myapp worker -l info --pool=solo
+```
+```bash
 celery -A myapp beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
 ```
 <br>
